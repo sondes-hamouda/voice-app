@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Processing App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #eef2f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      flex-direction: column;
+    }
+    h1 { color: #333; margin-bottom: 30px; }
+    .menu { display: flex; flex-direction: column; gap: 15px; }
+    a {
+      text-decoration: none;
+      color: white;
+      padding: 15px 20px;
+      background: linear-gradient(90deg,#667eea,#764ba2);
+      border-radius: 8px;
+      font-weight: bold;
+      text-align: center;
+      transition: 0.3s;
+    }
+    a:hover { transform: scale(1.05); }
+  </style>
+</head>
+<body>
+  <h1>🎤 Voice Processing App</h1>
+  <div class="menu">
+    <a href="change_voice.html">Changer la voix</a>
+    <a href="replace_voice.html">Remplacer la voix</a>
+    <a href="transcribe.html">Transcrire en texte</a>
+    <a href="text_to_voice.html">Texte → Voix</a>
+  </div>
+</body>
+</html>

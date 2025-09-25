@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Remplacer la voix</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #eef2f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 { color: #333; margin-bottom: 25px; }
+    form { display: flex; flex-direction: column; gap: 15px; }
+    input, select, button {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { transform: scale(1.05); }
+    audio { margin-top: 20px; width: 100%; border-radius: 8px; }
+    #result { display: none; margin-top: 20px; padding: 15px; background: #e9f7ef; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Remplacer la voix 🗣️</h1>
+    <form id="formReplaceVoice">
+      <label for="file">Fichier audio (.wav) :</label>
+      <input type="file" id="file" accept=".wav" required>
+
+      <label for="language">Langue (ex: en, fr, es) :</label>
+      <input type="text" id="language" value="en">
+
+      <button type="submit">Envoyer</button>
+    </form>
+    <div id="result"></div>
+    <audio id="audioPlayer" controls></audio>
+  </div>
+
+  <script>
+    const form = document.getElementById("formReplaceVoice");
+    const resultDiv = document.getElementById("result");
+    const audioPlayer = document.getElementById("audioPlayer");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById("file");
+      const language = document.getElementById("language").value;
+
+      const formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+      formData.append("language", language);
+
+      const response = await fetch("http://127.0.0.1:8000/replace-voice/", {
+        method: "POST",
+        body: formData
+      });
+
+      if (!response.ok) return alert("Erreur serveur : " + response.statusText);
+
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      audioPlayer.src = url;
+      audioPlayer.style.display = "block";
+      resultDiv.style.display = "none";
+    });
+  </script>
+</body>
+</html>

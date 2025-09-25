@@ -1,0 +1,9 @@
+# Ignorer l'environnement virtuel
+.venv/
+
+# Ignorer les fichiers compilés Python
+__pycache__/
+*.pyc
+
+# Ignorer les fichiers temporaires
+*.log
